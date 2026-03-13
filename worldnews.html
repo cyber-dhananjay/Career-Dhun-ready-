@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World News - Carrer Dhun</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ===== WORLD NEWS PAGE SPECIFIC ===== */
+.news-page-container{
+    max-width:1000px;
+    margin:20px auto;
+    padding:0 20px;
+}
+
+.news-page-container h2{
+    color:#007BFF;
+    margin-bottom:20px;
+    text-align:center;
+}
+
+.news-list-full{
+    display:grid;
+    grid-template-columns: repeat(auto-fill,minmax(300px,1fr));
+    gap:20px;
+}
+
+.news-item-full{
+    background:#fff;
+    border-radius:6px;
+    overflow:hidden;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    transition:transform 0.3s;
+}
+
+.news-item-full:hover{
+    transform:translateY(-3px);
+}
+
+.news-item-full img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.news-item-full .news-content{
+    padding:15px;
+}
+
+.news-item-full h3{
+    color:#007BFF;
+    font-size:18px;
+    margin-bottom:10px;
+}
+
+.news-item-full p{
+    font-size:14px;
+    color:#333;
+    line-height:1.4;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <h1>Carrer<span>Dhun</span></h1>
+  <div class="menu-btn" onclick="openMenu()"><i class="fas fa-bars"></i></div>
+</header>
+
+<!-- SIDE MENU -->
+<div id="sideMenu" class="side-menu">
+  <div class="close-btn" onclick="closeMenu()"><i class="fas fa-times"></i></div>
+  <a href="index.html">Home</a>
+  <a href="#">Notification</a>
+  <a href="signup.html">Signup</a>
+  <a href="login.html">Login</a>
+  <a href="about.html">About Us</a>
+</div>
+
+<!-- WORLD NEWS SECTION -->
+<div class="news-page-container">
+  <h2>🌍 World News</h2>
+  <div id="world-news-full" class="news-list-full"></div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <h3>Carrer Dhun</h3>
+  <p>Latest Government Jobs, Results, Admit Cards & Notifications</p>
+  <div class="footer-links">
+    <a href="about.html">About Us</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="disclaimer.html">Disclaimer</a>
+  </div>
+  <p>© 2026 Carrer Dhun</p>
+</footer>
+
+<script>
+// Menu open/close
+function openMenu(){document.getElementById("sideMenu").style.right="0";}
+function closeMenu(){document.getElementById("sideMenu").style.right="-260px";}
+
+// World News API
+const apiKey = "0e3e5a6514544292958efe590003e60a"; // Replace with your WorldNews API key
+
+fetch(`https://api.worldnewsapi.com/search-news?language=en&api-key=${apiKey}`)
+.then(res => res.json())
+.then(data => {
+    const container = document.getElementById("world-news-full");
+    data.news.slice(0, 7).forEach(article => {
+        const newsItem = document.createElement("div");
+        newsItem.classList.add("news-item-full");
+        newsItem.innerHTML = `
+            <img src="${article.image || 'https://via.placeholder.com/300x180'}" alt="news image">
+            <div class="news-content">
+                <h3><a href="${article.url}" target="_blank">${article.title}</a></h3>
+                <p>${article.description || ''}</p>
+            </div>
+        `;
+        container.appendChild(newsItem);
+    });
+})
+.catch(err => console.error(err));
+</script>
+
+</body>
+</html>

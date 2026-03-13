@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carrer Dhun - Latest Govt Jobs</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <h1>Carrer<span>Dhun</span></h1>
+  <div class="menu-btn" onclick="openMenu()"><i class="fas fa-bars"></i></div>
+  <div class="search-box">
+    <input type="text" placeholder="Search jobs, results, admit cards">
+    <button onclick="searchFunction()"><i class="fas fa-search"></i></button>
+  </div>
+</header>
+
+<!-- SIDE MENU -->
+<div id="sideMenu" class="side-menu">
+  <div class="close-btn" onclick="closeMenu()"><i class="fas fa-times"></i></div>
+  <a href="index.html">Home</a>
+  <a href="#">Notification</a>
+  <a href="signup.html">Signup</a>
+  <a href="login.html">Login</a>
+  <a href="about.html">About Us</a>
+</div>
+
+<!-- BREAKING NEWS -->
+<div class="breaking">
+  <span>BREAKING</span>
+  <marquee>
+    SSC CGL Notification Out | Railway NTPC Vacancy | UPSC Recruitment | IBPS Clerk Apply Online
+  </marquee>
+</div>
+
+<!-- STATS 2x2 -->
+<section class="stats">
+  <div class="card"><i class="fas fa-briefcase"></i><h2>15,234+</h2><p>Active Jobs</p></div>
+  <div class="card"><i class="fas fa-building"></i><h2>1,456+</h2><p>Employers</p></div>
+  <div class="card"><i class="fas fa-users"></i><h2>2M+</h2><p>Daily Visitors</p></div>
+  <div class="card"><i class="fas fa-download"></i><h2>5L+</h2><p>Downloads</p></div>
+</section>
+
+<!-- CATEGORIES 2x2 -->
+<section class="categories">
+  <h2 class="section-title">Popular Categories</h2>
+  <div class="category-grid">
+    <div class="cat">Railway Jobs</div>
+    <div class="cat">Bank Jobs</div>
+    <div class="cat">Teaching Jobs</div>
+    <div class="cat">Medical Jobs</div>
+    <div class="cat">Defence Jobs</div>
+    <div class="cat">SSC Jobs</div>
+    <div class="cat">UPSC Jobs</div>
+    <div class="cat">Engineering Jobs</div>
+  </div>
+</section>
+
+<!-- LATEST NEWS + WORLD NEWS -->
+<section class="latest-section">
+
+  <!-- Latest News -->
+  <div class="latest-box">
+    <div class="latest-header">
+      <h2>🔥 Latest News 2025</h2>
+      <button class="view-btn" onclick="location.href='news.html'">View All</button>
+    </div>
+    <div id="news-container" class="news-list"></div>
+  </div>
+
+<!-- WORLD NEWS PREVIEW ON HOME PAGE -->
+<div class="latest-box">
+  <div class="latest-header">
+    <h2>🌍 World News</h2>
+    <button class="view-btn" onclick="location.href='worldnews.html'">View All</button>
+  </div>
+  <div id="world-news" class="news-list"></div>
+</div>
+
+</section>
+
+<!-- SUBSCRIBE -->
+<section class="join-section">
+  <h2>Get Job Alerts on WhatsApp & Telegram</h2>
+  <div class="join-buttons">
+    <a href="https://t.me/carrerdhun" target="_blank"><button class="telegram">Join Telegram</button></a>
+    <a href="https://whatsapp.com/channel/0029VbCdsp0FMqraBtlN553l" target="_blank"><button class="whatsapp">Join WhatsApp</button></a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <h3>Carrer Dhun</h3>
+  <p>Latest Government Jobs, Results, Admit Cards & Notifications</p>
+  <div class="footer-links">
+    <a href="about.html">About Us</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="disclaimer.html">Disclaimer</a>
+  </div>
+  <p>© 2026 Carrer Dhun</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

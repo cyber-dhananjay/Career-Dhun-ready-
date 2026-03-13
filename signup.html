@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signup - Carrer Dhun</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ===== SIGNUP PAGE SPECIFIC ===== */
+.signup-container{
+    max-width:400px;
+    margin:80px auto;
+    background:#fff;
+    padding:30px;
+    border-radius:8px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+    text-align:center;
+}
+.signup-container h2{color:#007BFF;margin-bottom:20px;}
+.signup-container input{
+    width:100%;padding:10px 15px;margin:10px 0;border:1px solid #007BFF;border-radius:5px;outline:none;
+}
+.signup-container button{
+    width:100%;padding:10px;background:#007BFF;color:#fff;border:none;border-radius:5px;cursor:pointer;
+    transition:0.3s;
+}
+.signup-container button:hover{background:#0056b3;}
+.signup-container .links{margin-top:15px;font-size:14px;}
+.signup-container .links a{color:#007BFF;}
+/* Loading spinner */
+.spinner{
+    display:none;
+    margin:10px auto;
+    width:40px;height:40px;
+    border:4px solid #f3f3f3;
+    border-top:4px solid #007BFF;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+}
+@keyframes spin{100%{transform:rotate(360deg);}}
+</style>
+</head>
+<body>
+<header class="header"><h1>Sign Up <span>Carrer Dhun</span></h1></header>
+
+<div class="signup-container">
+    <h2>Create an Account</h2>
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="signupUser()">Sign Up</button>
+    <div class="spinner" id="spinner"></div>
+    <div class="links">
+        <p>Already have an account? <a href="login.html">Login</a></p>
+    </div>
+</div>
+
+<script>
+function signupUser(){
+    const spinner=document.getElementById("spinner");
+    spinner.style.display="block";
+    setTimeout(()=>{
+        spinner.style.display="none";
+        alert("Signup successful (demo)!");
+        // window.location.href="login.html"; // Uncomment in real project
+    },1500);
+}
+</script>
+</body>
+</html>
